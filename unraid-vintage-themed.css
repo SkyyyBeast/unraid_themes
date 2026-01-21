@@ -1,0 +1,36 @@
+:root {
+  
+  --main-bg-color: radial-gradient(ellipse at center, #D45113 0%, #813405 100%) center center/cover no-repeat fixed;
+
+  /* Pop-ups und Menüs bekommen einen Verlauf von deinem Grün zu deinem dunklen Braun */
+  --modal-bg-color: radial-gradient(ellipse at top, #284B06 0%, #813405 100%) center center/cover no-repeat fixed;
+  --modal-header-color: radial-gradient(ellipse at top, #284B06 0%, #813405 100%) center center/cover no-repeat fixed;
+  --modal-footer-color: radial-gradient(ellipse at top, #284B06 0%, #813405 100%) center center/cover no-repeat fixed;
+  --drop-down-menu-bg: radial-gradient(ellipse at top, #284B06 0%, #813405 100%) center center/cover no-repeat fixed;
+
+  /* --- BUTTONS & AKZENTE --- */
+  --button-color: hsla(0,0%,100%,.15);
+  --button-color-hover: hsla(0,0%,100%,.30);
+  --button-text: #F5F5DC; /* Warmes Beige für Text */
+  --button-text-hover: #FFF;
+  
+  /* Dein 'Spicy Orange' als Haupt-Akzentfarbe in RGB */
+  --accent-color:  212, 81, 19;
+  --accent-color-hover: rgb(var(--accent-color),.8);
+  --link-color: #F9A64E; /* Dein 'Sandy Brown' für Links */
+  --link-color-hover: #fff;
+  --label-text-color: #fff;
+    
+  /* --- TEXTFARBEN --- */
+  --text:#F5F5DC; /* Warmes Beige für Haupttext */
+  --text-hover: #fff;
+  --text-muted: #a9a290;
+
+  /* --- SPEZIAL-ELEMENTE --- */
+  --arr-queue-color: #284B06; /* Dein 'Olive Leaf' */
+  --plex-poster-unwatched: #D45113; /* Dein 'Spicy Orange' */
+  --petio-spinner: invert(61%) sepia(51%) saturate(3015%) hue-rotate(349deg) brightness(88%) contrast(85%); /* Angepasst an Orange */ 
+  --gitea-color-primary-dark-4: 212, 81, 19;
+  /* Overseerr bekommt einen Verlauf von deinem Orange zu deinem Grün */
+  --overseerr-gradient: radial-gradient(ellipse at center, rgb(212, 81, 19, .9) 0%, rgb(40, 75, 6, .9) 100%) center center/cover no-repeat fixed;
+}
