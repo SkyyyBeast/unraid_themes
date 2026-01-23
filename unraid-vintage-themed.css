@@ -1,36 +1,137 @@
-:root {
-  
-  --main-bg-color: radial-gradient(ellipse at center, #D45113 0%, #813405 100%) center center/cover no-repeat fixed;
+/* --- VINTAGE THEME - FINAL VERSION 14.0 (Specificity Bomb) --- */
 
-  /* Pop-ups und Menüs bekommen einen Verlauf von deinem Grün zu deinem dunklen Braun */
-  --modal-bg-color: radial-gradient(ellipse at top, #284B06 0%, #813405 100%) center center/cover no-repeat fixed;
-  --modal-header-color: radial-gradient(ellipse at top, #284B06 0%, #813405 100%) center center/cover no-repeat fixed;
-  --modal-footer-color: radial-gradient(ellipse at top, #284B06 0%, #813405 100%) center center/cover no-repeat fixed;
-  --drop-down-menu-bg: radial-gradient(ellipse at top, #284B06 0%, #813405 100%) center center/cover no-repeat fixed;
+body {
+  background: 
+    linear-gradient(rgba(40, 75, 6, 0.85), rgba(40, 75, 6, 0.85)),
+    url('https://raw.githubusercontent.com/SkyyyBeast/unraid_themes/main/vintage-bg.png') /* Deine persönliche Hintergrund-URL */
+    center center/cover no-repeat fixed !important;
+  color: #F5F5DC !important;
+}
 
-  /* --- BUTTONS & AKZENTE --- */
-  --button-color: hsla(0,0%,100%,.15);
-  --button-color-hover: hsla(0,0%,100%,.30);
-  --button-text: #F5F5DC; /* Warmes Beige für Text */
-  --button-text-hover: #FFF;
-  
-  /* Dein 'Spicy Orange' als Haupt-Akzentfarbe in RGB */
-  --accent-color:  212, 81, 19;
-  --accent-color-hover: rgb(var(--accent-color),.8);
-  --link-color: #F9A64E; /* Dein 'Sandy Brown' für Links */
-  --link-color-hover: #fff;
-  --label-text-color: #fff;
-    
-  /* --- TEXTFARBEN --- */
-  --text:#F5F5DC; /* Warmes Beige für Haupttext */
-  --text-hover: #fff;
-  --text-muted: #a9a290;
+/* --- Pop-Up Fixes --- */
+.ui-dialog, .ui-widget-content {
+    background: rgba(40, 75, 6, 0.95) !important; color: #F5F5DC !important;
+    backdrop-filter: blur(5px); border: 1px solid rgba(129, 52, 5, 0.5) !important;
+}
+.ui-dialog .ui-dialog-titlebar {
+    background: rgba(0,0,0,0.3) !important; border-bottom: 1px solid rgba(129, 52, 5, 0.5) !important;
+    color: #F5F5DC !important;
+}
+.ui-dialog .ui-dialog-content label { color: #F5F5DC !important; }
+.ui-dialog input, .ui-dialog textarea, .ui-dialog select {
+    background-color: rgba(0,0,0,0.3) !important; border: 1px solid #F9A64E !important;
+    color: #FFFFFF !important; border-radius: 3px;
+}
+.dropdown-menu li > a, select option {
+  color: #000000 !important; background-color: #FFFFFF !important;
+}
+.dropdown-menu li > a:hover {
+  color: #FFFFFF !important; background-color: #D45113 !important;
+}
 
-  /* --- SPEZIAL-ELEMENTE --- */
-  --arr-queue-color: #284B06; /* Dein 'Olive Leaf' */
-  --plex-poster-unwatched: #D45113; /* Dein 'Spicy Orange' */
-  --petio-spinner: invert(61%) sepia(51%) saturate(3015%) hue-rotate(349deg) brightness(88%) contrast(85%); /* Angepasst an Orange */ 
-  --gitea-color-primary-dark-4: 212, 81, 19;
-  /* Overseerr bekommt einen Verlauf von deinem Orange zu deinem Grün */
-  --overseerr-gradient: radial-gradient(ellipse at center, rgb(212, 81, 19, .9) 0%, rgb(40, 75, 6, .9) 100%) center center/cover no-repeat fixed;
+/* --- Layout Fixes --- */
+#add_config_form .path_config_add_edit dd, .path_config_add_edit span.fp_inst {
+    margin-left: 0px !important; display: block !important; width: 100%;
+}
+.settings_icon { color: #F9A64E !important; }
+#array_stop, #array_start { margin-bottom: 20px; }
+
+
+/* --- Grundstruktur --- */
+#header, #header-logo, #navigation {
+  background-color: rgba(129, 52, 5, 0.7) !important; backdrop-filter: blur(5px);
+  border: none !important; box-shadow: 0 2px 5px rgba(0,0,0,0.4) !important;
+}
+#header #logostate { color: #F5F5DC !important; }
+
+a, #breadcrumbs a {
+  color: #F9A64E !important; transition: all 0.2s ease;
+}
+a:hover, #breadcrumbs a:hover {
+  color: #FFFFFF !important; text-decoration: underline !important;
+}
+
+#title, .page-header, table th {
+  background-color: rgba(0,0,0,0.4) !important; border-bottom: 2px solid #813405 !important;
+  border-top: none !important; border-left: none !important; border-right: none !important;
+}
+
+table tr, table.tablesorter tbody tr {
+  background-color: rgba(0,0,0,0.1) !important;
+  border-bottom: 1px solid rgba(249, 166, 78, 0.1) !important;
+}
+table tr:hover {
+    background-color: rgba(212, 81, 19, 0.25) !important;
+}
+
+/* --- Button-Regeln --- */
+.btn, input[type="submit"] {
+  background-color: #D45113 !important; border: 1px solid #F9A64E !important;
+  color: #FFFFFF !important; text-shadow: none !important;
+  transition: all 0.2s ease !important; margin: 5px !important;
+}
+.btn:hover, input[type="submit"]:hover {
+  background-color: #F9A64E !important; border-color: #FFFFFF !important;
+  color: #000000 !important;
+}
+#stop-button, #start-button, #spinup-button, #spindown-button,
+input[name="reboot"], input[name="shutdown"], #move-button, input[value="Move"] {
+  background-color: #D45113 !important; border: 1px solid #F9A64E !important;
+  color: #FFFFFF !important; text-shadow: none !important;
+  transition: all 0.2s ease !important; margin: 5px !important;
+  padding: 6px 12px !important; border-radius: 4px !important;
+  text-transform: uppercase; font-weight: bold;
+}
+#stop-button:hover, #start-button:hover, #spinup-button:hover, #spindown-button:hover,
+input[name="reboot"]:hover, input[name="shutdown"]:hover, #move-button:hover, input[value="Move"]:hover {
+  background-color: #F9A64E !important; border-color: #FFFFFF !important;
+  color: #000000 !important;
+}
+.ui-dialog .ui-dialog-buttonpane button, button[onclick^="editConfigPopup"], button[onclick^="removeConfig"] {
+  background-color: #D45113 !important; border: 1px solid #F9A64E !important;
+  color: #FFFFFF !important; text-shadow: none !important;
+  transition: all 0.2s ease !important;
+}
+.ui-dialog .ui-dialog-buttonpane button:hover, button[onclick^="editConfigPopup"]:hover, button[onclick^="removeConfig"]:hover {
+  background-color: #F9A64E !important; border-color: #FFFFFF !important;
+  color: #000000 !important;
+}
+
+
+/* --- ========================================================= --- */
+/* ---        COMMUNITY APPS - SPEZIFITÄTS-BOMBE                 --- */
+/* --- ========================================================= --- */
+
+/* FIX 1: Linken Kasten nach unten verschieben & Hintergrund anpassen */
+body #displaybox #menu #mobileMenu.menuAdjust {
+    top: 145px !important;
+    background-color: rgba(0,0,0,0.3) !important;
+}
+body #displaybox #menu #category_list {
+    background-color: transparent !important;
+}
+
+/* FIX 2: App-Karten anpassen & Textüberlauf verhindern */
+body #displaybox #mainArea .ca_holder {
+    background-color: rgba(0,0,0,0.3) !important;
+    border: 1px solid rgba(129, 52, 5, 0.5) !important;
+}
+body #displaybox #mainArea .cardDescription {
+    height: 70px !important;
+    overflow: hidden !important;
+    white-space: normal !important;
+    word-break: break-word !important; /* Verhindert das "Flackern" */
+}
+
+/* FIX 3: Buttons auf der Apps-Seite stylen */
+body #displaybox #mainArea .caButton {
+    background-color: #D45113 !important;
+    border: 1px solid #F9A64E !important;
+    color: #FFFFFF !important;
+    text-shadow: none !important;
+}
+body #displaybox #mainArea .caButton:hover {
+    background-color: #F9A64E !important;
+    border-color: #FFFFFF !important;
+    color: #000000 !important;
 }
